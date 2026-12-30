@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090609">
+<title>For My Baka 🦋</title>
+<style>
+:root{--bg:#090609;--red:#d7193f;--rose:#ff4968;--pink:#ffd3dc;--gold:#f4c8a0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 12%,#32101b 0,#120910 38%,var(--bg) 76%);color:#fff4f5;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:34px 20px;position:relative;text-align:center;isolation:isolate}
+.wrap{width:min(760px,100%);position:relative;z-index:2}
+.eyebrow{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#e9a2b1}
+h1{font-size:clamp(42px,9vw,82px);line-height:.98;font-weight:normal;margin:18px 0;color:#fff0f2;text-shadow:0 0 32px #d7193f55}
+h2{font-size:clamp(30px,6vw,52px);font-weight:normal;margin:12px 0 18px}
+p{font-size:clamp(17px,3vw,21px);line-height:1.75;color:#f0dce1}
+.sub{font:13px/1.6 Arial,sans-serif;color:#cbaab2;letter-spacing:.08em}
+button.primary{border:1px solid #e85a76;background:linear-gradient(135deg,#8c102d,#d51e45);color:white;border-radius:999px;padding:15px 25px;margin-top:22px;cursor:pointer;box-shadow:0 8px 35px #d7193f44;transition:.25s}
+button.primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px #d7193f77}
+.glow{position:absolute;width:240px;height:240px;border-radius:50%;background:#d7193f22;filter:blur(55px);z-index:-1}
+.glow.one{top:8%;left:-100px}.glow.two{bottom:4%;right:-120px}
+.stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.star{position:absolute;width:2px;height:2px;background:#ffe3e8;border-radius:50%;opacity:.65;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.45)}}
+.butterfly{display:inline-block;font-size:clamp(40px,8vw,68px);filter:drop-shadow(0 0 16px #ff7898);animation:flutter 2.4s ease-in-out infinite}
+@keyframes flutter{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
+.rose{font-size:clamp(64px,14vw,112px);display:block;filter:drop-shadow(0 0 24px #d7193f88);animation:bloom 3s ease-in-out infinite}
+@keyframes bloom{0%,100%{transform:scale(.96) rotate(-3deg)}50%{transform:scale(1.06) rotate(3deg)}}
+.card{background:linear-gradient(145deg,#1d0c13dd,#100910ee);border:1px solid #8d344b66;border-radius:24px;padding:clamp(24px,5vw,46px);box-shadow:0 20px 80px #0008, inset 0 1px #ffffff0d;text-align:left}
+.card p{font-size:clamp(16px,2.7vw,19px);margin:0 0 15px}
+.card .sign{color:#ff9caf;text-align:right;margin:24px 0 0;font-style:italic}
+.divider{width:72px;height:1px;background:linear-gradient(90deg,transparent,#e75a78,transparent);margin:25px auto}
+.rose-row{font-size:clamp(25px,5vw,40px);letter-spacing:.15em;margin:20px 0;animation:fadein 2s both}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.proposal{font-size:clamp(27px,6vw,49px);line-height:1.25;color:#ffe1e7;text-shadow:0 0 24px #d7193f66}
+.ring{font-size:clamp(48px,10vw,76px);display:block;margin:16px auto;animation:ring 2.5s ease-in-out infinite}
+@keyframes ring{50%{transform:translateY(-8px) scale(1.08);filter:drop-shadow(0 0 16px #ffd6a0)}}
+.pet{position:absolute;top:-30px;font-size:20px;color:#ed5471;opacity:.8;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s}
+.reveal.visible{opacity:1;transform:none}
+.music{position:fixed;right:14px;top:14px;z-index:5;border:1px solid #9d4a5d;background:#160a10dd;color:#ffe5e9;border-radius:999px;padding:10px 14px;font:12px Arial,sans-serif;cursor:pointer}
+footer{font:11px Arial,sans-serif;color:#a98790;letter-spacing:.12em;padding:24px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div><div class="petals" id="petals"></div>
+<button class="music" id="music" aria-label="Toggle soft piano music">♫ Play piano</button>
+
+<section class="screen" id="opening">
+ <div class="glow one"></div><div class="glow two"></div>
+ <div class="wrap">
+  <div class="eyebrow">A little midnight surprise</div>
+  <div class="butterfly" aria-hidden="true">🦋</div>
+  <h1>For my<br><span style="color:#ff6682">Baka</span></h1>
+  <p class="sub">A small world made just for you, my princess.</p>
+  <button class="primary" id="begin">Open your surprise ♥</button>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="wrap reveal">
+  <span class="rose" aria-hidden="true">🌹</span>
+  <div class="eyebrow">For the girl who changed my world</div>
+  <h2>To my beautiful butterfly</h2>
+  <p>You came into my life and somehow changed the way everything feels. I hope one day you can see yourself the way I see you: beautiful, precious, and so very special.</p>
+  <div class="rose-row">🌹 🌹 🌹 🌹 🌹</div>
+  <p class="sub">A whole bouquet, for someone who deserves to feel cherished.</p>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="wrap reveal">
+  <div class="eyebrow">A letter from my heart</div>
+  <h2>Even across the distance…</h2>
+  <div class="card">
+   <p>My Baka,</p>
+   <p>Your presence has changed my life in ways I still find hard to explain. You are like a butterfly: beautiful and full of wonder, even when you cannot see your own beauty.</p>
+   <p>I miss your warmth. I miss seeing you. I miss the little moments that distance keeps away from us. There are times when I wish I could simply be beside you and make the day a little softer.</p>
+   <p>I cannot promise that every day will be perfect, but I can promise to keep caring, keep listening, and keep making memories with you, one day at a time.</p>
+   <p>As this new year begins, I hope it brings you happiness, gentle days, and countless reasons to smile. And I hope we get closer to the day when distance is no longer between us.</p>
+   <p class="sign">With all my love,<br>Your KARTHI ❤️</p>
+  </div>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="wrap reveal">
+  <div class="butterfly">🦋</div>
+  <div class="eyebrow">One question, from the heart</div>
+  <span class="ring">💍</span>
+  <div class="proposal">Will you be my princess<br>in every lifetime?</div>
+  <div class="divider"></div>
+  <p>Not just for a new year. For every chapter, every season, and every little adventure still waiting for us.</p>
+  <div class="rose-row">🌹 ❤️ 🌹</div>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="glow one"></div>
+ <div class="wrap reveal">
+  <div class="eyebrow">A wish for our new year</div>
+  <h1 style="font-size:clamp(38px,8vw,70px)">Happy New Year,<br>My Princess</h1>
+  <p>More smiles. More memories. More reasons to believe that beautiful things are ahead.</p>
+  <div class="divider"></div>
+  <h2 style="color:#ff9caf">My favourite place will always be beside you 🦋</h2>
+  <div class="rose-row">🌹🌹🌹</div>
+  <p class="sub">No matter how far apart we are tonight, you are close in my heart.</p>
+  <footer>MADE WITH LOVE · JUST FOR YOU</footer>
+ </div>
+</section>
+
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<85;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.animationDuration=(2+Math.random()*4)+'s';stars.appendChild(s)}
+const petals=document.getElementById('petals');
+function petal(){const p=document.createElement('span');p.className='pet';p.textContent=Math.random()>.35?'🌹':'♥';p.style.left=Math.random()*100+'%';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(7+Math.random()*7)+'s';p.style.fontSize=(12+Math.random()*14)+'px';petals.appendChild(p);setTimeout(()=>p.remove(),14500)}
+let petalTimer;function startPetals(){if(!petalTimer){petal();petalTimer=setInterval(petal,650)}}
+document.getElementById('begin').addEventListener('click',()=>{startPetals();document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));document.querySelectorAll('.screen')[1].scrollIntoView({behavior:'smooth'})});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* Original, gentle piano-like notes generated in the browser; no recording or copyrighted song. */
+let audioCtx=null,musicOn=false,loop=null;
+const musicBtn=document.getElementById('music');
+const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+function note(freq,when,duration=.85){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.045,when+.035);g.gain.exponentialRampToValueAtTime(.0001,when+duration);o.connect(g);g.connect(audioCtx.destination);o.start(when);o.stop(when+duration+.05)}
+function playPhrase(){if(!audioCtx||!musicOn)return;const now=audioCtx.currentTime;notes.forEach((n,i)=>{note(n,now+i*.62,.95);if(i%2===0)note(n/2,now+i*.62,.9)})}
+musicBtn.addEventListener('click',async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();musicOn=!musicOn;if(musicOn){musicBtn.textContent='♫ Pause piano';playPhrase();loop=setInterval(playPhrase,5200)}else{musicBtn.textContent='♫ Play piano';clearInterval(loop)}});
+</script>
+</body>
+</html>
